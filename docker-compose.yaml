@@ -1,0 +1,30 @@
+services:
+  paper:
+    image: itzg/minecraft-server:2026.11.1-java21
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "1.20.4"
+      PAPER_BUILD: "499"
+      ONLINE_MODE: "FALSE"
+      LEVEL_TYPE: FLAT
+      GENERATE_STRUCTURES: "FALSE"
+      SPAWN_ANIMALS: "FALSE"
+      DIFFICULTY: peaceful
+      VIEW_DISTANCE: "2"
+      SIMULATION_DISTANCE: "2"
+      SPAWN_PROTECTION: "0"
+      MEMORY: "1G"
+    ports:
+      - "127.0.0.1:25565:25565"
+    volumes:
+      - paper-data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+volumes:
+  paper-data:
