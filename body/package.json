@@ -1,14 +1,20 @@
 {
   "name": "body",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
+  "description": "Mineflayer body for the MCRL phase 1a infrastructure",
+  "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "manual": "node src/index.js --manual",
+    "test": "node --test"
+  },
   "dependencies": {
-    "mineflayer": "4.39.1"
+    "mineflayer": "4.39.1",
+    "vec3": "^0.1.10",
+    "ws": "^8.18.0"
   }
 }

@@ -1,0 +1,44 @@
+# Optional: make -f Makefile.infra <target>. Keep your current Compose file.
+DC := docker compose
+RCON := $(DC) exec -T paper rcon-cli
+BOT_COUNT ?= 1
+SEED ?= 42
+
+.PHONY: up down ps logs restart list console configure node-install python-install bots manual bridge random reset-smoke test
+up:
+	$(DC) up -d
+down:
+	$(DC) down
+ps:
+	$(DC) ps
+logs:
+	$(DC) logs -f --tail=50 paper
+restart:
+	$(DC) restart paper
+list:
+	$(RCON) list
+console:
+	$(DC) exec paper rcon-cli
+configure:
+	$(RCON) "gamerule doMobSpawning false"
+	$(RCON) "gamerule doDaylightCycle false"
+	$(RCON) "gamerule doWeatherCycle false"
+	$(RCON) "gamerule randomTickSpeed 0"
+	$(RCON) "gamerule sendCommandFeedback true"
+node-install:
+	cd body && npm install
+python-install:
+	cd rl && uv sync
+bots:
+	cd body && BOT_COUNT=$(BOT_COUNT) npm start
+manual:
+	cd body && BOT_COUNT=1 npm run manual
+bridge:
+	cd rl && uv run python smoke.py --mode manual --seed $(SEED)
+random:
+	cd rl && uv run python smoke.py --mode random --seed $(SEED)
+reset-smoke:
+	cd rl && uv run python smoke.py --mode reset --resets 100 --seed $(SEED)
+test:
+	cd body && npm test
+	cd rl && uv run python -m unittest discover -s tests -v

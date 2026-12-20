@@ -1,0 +1,11 @@
+[project]
+name = "mcrl-infra"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["websockets>=13.1,<17"]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+package = false

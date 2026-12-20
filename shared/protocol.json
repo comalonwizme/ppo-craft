@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "actions": ["noop", "forward", "jump_forward", "turn_left", "turn_right", "look_up", "look_down", "attack"],
+  "observation": ["has_target", "distance", "sin_relative_yaw", "cos_relative_yaw", "relative_height", "relative_pitch", "looking_at_log", "digging", "on_ground", "pitch"],
+  "step_ticks": 4,
+  "turn_degrees": 10,
+  "reach": 4.5,
+  "search_radius": 16,
+  "messages": {
+    "hello": {"from": "bot", "fields": ["version", "slot", "session"]},
+    "hello_ack": {"from": "python", "fields": ["version", "session"]},
+    "prepare_reset": {"from": "python", "fields": ["version", "seq", "episode"]},
+    "await_location": {"from": "python", "fields": ["version", "seq", "episode", "spawn", "bounds"]},
+    "finish_reset": {"from": "python", "fields": ["version", "seq", "episode", "spawn", "bounds", "logs"]},
+    "step": {"from": "python", "fields": ["version", "seq", "episode", "action"]},
+    "ack": {"from": "bot", "fields": ["version", "seq", "episode"]},
+    "obs": {"from": "bot", "fields": ["version", "seq", "episode", "obs", "info"]},
+    "error": {"from": "bot", "fields": ["version", "seq", "episode", "message"]}
+  }
+}
